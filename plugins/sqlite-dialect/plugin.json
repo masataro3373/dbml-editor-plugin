@@ -1,0 +1,11 @@
+{
+  "id": "sqlite-dialect",
+  "name": "SQLite Dialect",
+  "nameKey": "plugins.sqlite-dialect.name",
+  "version": "1.0.1",
+  "description": "SQLite dialect, STRICT/WITHOUT ROWID metadata, inline FK DDL import/export, and table-recreation migration generator.",
+  "author": "Official",
+  "entry": "index.js",
+  "capabilities": ["dialect", "metadata", "importer", "exporter", "migration"],
+  "requires": ["ejs"]
+}

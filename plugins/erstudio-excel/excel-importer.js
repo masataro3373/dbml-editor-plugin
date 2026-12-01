@@ -330,9 +330,10 @@ export function parseErStudioSheetRows(rows = []) {
  * @param {Array<Object>} tables - テーブル定義配列
  * @param {string} schemaName - プロジェクトスキーマ名
  * @param {Array<Object>} [inputRefs] - 外部キーリレーション配列
+ * @param {Object} [options] - 変換オプション (placeholderColNote 等)
  * @returns {string} DBML テキスト
  */
-export function convertTablesToDbml(tables = [], schemaName = 'imported_excel', inputRefs = null) {
+export function convertTablesToDbml(tables = [], schemaName = 'imported_excel', inputRefs = null, options = {}) {
   const chunks = [];
   const metaBlocks = [];
   const refs = inputRefs || tables.refs || [];
@@ -347,7 +348,8 @@ export function convertTablesToDbml(tables = [], schemaName = 'imported_excel', 
 
     // 空テーブルガード: カラムが0件だと @dbml/core で構文エラー (A Table must have at least one column) になるため自動補完
     if (!tbl.fields || tbl.fields.length === 0) {
-      chunks.push("  \"_placeholder\" integer [note: 'Excel設計書カラム未定義']");
+      const placeholderNote = options?.placeholderColNote || 'Excel設計書カラム未定義';
+      chunks.push(`  "_placeholder" integer [note: '${escapeInlineString(placeholderNote)}']`);
     }
 
     const pkCols = [];
@@ -450,7 +452,7 @@ export function createErStudioExcelImporter(context) {
     async execute(fileData, options = {}) {
       const XLSX = context?.libs?.xlsx;
       if (!XLSX || typeof XLSX.read !== 'function') {
-        throw new Error('SheetJS (xlsx) ライブラリが利用できません (requires: ["xlsx"])');
+        throw new Error(context?.t?.('import.xlsxUnavailable') || 'SheetJS (xlsx) ライブラリが利用できません (requires: ["xlsx"])');
       }
 
       let workbook;
@@ -462,7 +464,7 @@ export function createErStudioExcelImporter(context) {
 
       const sheetNames = workbook.SheetNames || [];
       if (sheetNames.length === 0) {
-        throw new Error('Excelブック内にシートが見つかりません。');
+        throw new Error(context?.t?.('import.noSheets') || 'Excelブック内にシートが見つかりません。');
       }
 
       // 1. 「テーブル一覧」シートの探索と解析
@@ -491,7 +493,8 @@ export function createErStudioExcelImporter(context) {
 
       const tables = parseErStudioSheetRows(rows);
       if (tables.length === 0 && tableListMap.size === 0) {
-        throw new Error(`シート「${attrSheetName}」からテーブル定義が検出できませんでした。`);
+        const msg = context?.t?.('import.noTablesDetected');
+        throw new Error(msg ? `${msg} (${attrSheetName})` : `シート「${attrSheetName}」からテーブル定義が検出できませんでした。`);
       }
 
       // 3. テーブル一覧シートの情報でテーブル情報を補完
@@ -526,7 +529,9 @@ export function createErStudioExcelImporter(context) {
       }
 
       const refs = tables.refs || [];
-      const dbml = convertTablesToDbml(tables, options.schemaName || 'imported_excel', refs);
+      const dbml = convertTablesToDbml(tables, options.schemaName || 'imported_excel', refs, {
+        placeholderColNote: context?.t?.('import.placeholderColNote'),
+      });
       return {
         success: true,
         dbml,

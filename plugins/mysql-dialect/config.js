@@ -8,9 +8,9 @@ export const mysqlMetadataDef = {
       labelKey: 'attributes.engine',
       type: 'select',
       options: [
-        { label: 'InnoDB (デフォルト)', value: 'InnoDB' },
-        { label: 'MyISAM', value: 'MyISAM' },
-        { label: 'MEMORY', value: 'MEMORY' },
+        { labelKey: 'options.engineInnoDB', value: 'InnoDB' },
+        { labelKey: 'options.engineMyISAM', value: 'MyISAM' },
+        { labelKey: 'options.engineMEMORY', value: 'MEMORY' },
       ],
       default: 'InnoDB',
       scope: 'dialect',

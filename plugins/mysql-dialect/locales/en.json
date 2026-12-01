@@ -11,5 +11,26 @@
     "step1": "Drop/Recreate Table Script",
     "step2": "Data Copy Script",
     "step3": "Indexes and Foreign Keys Script"
+  },
+  "options": {
+    "engineInnoDB": "InnoDB (Default)",
+    "engineMyISAM": "MyISAM",
+    "engineMEMORY": "MEMORY"
+  },
+  "importOptions": {
+    "commentTarget": "COMMENT Target",
+    "commentTargetLogicalName": "Logical Name (logicalName) [Recommended]",
+    "commentTargetBoth": "Both Logical Name and DBML Note",
+    "commentTargetNote": "DBML Standard Note",
+    "commentTargetNone": "Do Not Import (Ignore)"
+  },
+  "import": {
+    "preprocessing": "Preprocessing MySQL DDL...",
+    "convertingDbml": "Converting to DBML...",
+    "done": "Done",
+    "errSqlParse": "SQL parse error (HTTP {status})"
+  },
+  "export": {
+    "errNoEjs": "EJS library is not available (requires: [\"ejs\"])"
   }
 }

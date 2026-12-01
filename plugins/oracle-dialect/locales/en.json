@@ -22,6 +22,35 @@
     "step1": "Drop/Recreate Table Script",
     "step2": "Data Copy Script",
     "step3": "Indexes and Constraints Script"
+  },
+  "options": {
+    "tableTypeNormal": "Normal Table (NORMAL)",
+    "tableTypeGlobalTemp": "Global Temporary Table (GLOBAL TEMPORARY)",
+    "tableTypePrivateTemp": "Private Temporary Table (PRIVATE TEMPORARY)",
+    "onCommitDefault": "Not Specified (Default)",
+    "onCommitDelete": "ON COMMIT DELETE ROWS (Delete rows on commit)",
+    "onCommitPreserve": "ON COMMIT PRESERVE ROWS (Preserve rows on commit)"
+  },
+  "importOptions": {
+    "commentTarget": "COMMENT ON Target",
+    "commentTargetLogicalName": "Logical Name (logicalName) [Recommended]",
+    "commentTargetBoth": "Both Logical Name and DBML Note",
+    "commentTargetNote": "DBML Standard Note",
+    "commentTargetDesignNote": "Design Note (entityNote / columnNote)",
+    "commentTargetDefinition": "Definition Metadata (definition)",
+    "commentTargetNone": "Do Not Import (Ignore)"
+  },
+  "import": {
+    "parsingDdl": "Parsing DDL...",
+    "extractingConstraints": "Extracting constraints... ({tableCount} tables, {constraintCount} constraints)",
+    "convertingDbml": "Converting to DBML...",
+    "convertedDbml": "DBML conversion complete",
+    "attachingAttributes": "Attaching attributes... ({tableCount} tables)",
+    "attachedAttributes": "Attribute attachment complete",
+    "errSqlParse": "SQL parse error (HTTP {status})"
+  },
+  "export": {
+    "errNoEjs": "EJS library is not available (requires: [\"ejs\"])"
   }
 }
 

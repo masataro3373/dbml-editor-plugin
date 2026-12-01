@@ -8,8 +8,8 @@
 | 項目 | 内容 |
 | :--- | :--- |
 | **プラグイン ID** | `bigquery-dialect` |
-| **パッケージ名** | `bigquery-dialect-1.0.0-beta.zip` |
-| **バージョン** | `1.0.0-beta` |
+| **パッケージ名** | `bigquery-dialect-1.0.1-beta.zip` |
+| **バージョン** | `1.0.1-beta` |
 | **提供機能 (`capabilities`)** | `dialect`, `metadata`, `importer`, `exporter`, `migration` |
 | **必須ライブラリ (`requires`)** | `["ejs"]` |
 | **実機検証状況** | 未検証（Beta 版） |
@@ -70,4 +70,14 @@ bigquery-dialect/
 ## 4. 動作要件・インストール方法
 1. **必須ライブラリ**: 本体側（`context.libs`）に `ejs` が登録されている必要があります。
 2. **ビルド・インストール**: `npm --prefix dbml-editor-plugin run build:bigquery` で生成した ZIP を `dbml-editor-v2/plugins/` に配置します（または `npm --prefix dbml-editor-plugin run deploy` を実行）。
-3. **アンインストール**: `dbml-editor-v2/plugins/bigquery-dialect-1.0.0-beta.zip` を削除します。
+3. **アンインストール**: `dbml-editor-v2/plugins/bigquery-dialect-1.0.1-beta.zip` を削除します。
+
+---
+
+## 更新履歴 (Change Log)
+
+### v1.0.1-beta (2026-12-01)
+- 多言語化漏れの修正（属性選択肢・進捗/エラーメッセージの英語表示対応）
+
+### v1.0.0-beta
+- 初回リリース (Beta)

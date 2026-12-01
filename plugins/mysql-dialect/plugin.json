@@ -2,7 +2,7 @@
   "id": "mysql-dialect",
   "name": "MySQL / MariaDB Dialect",
   "nameKey": "plugins.mysql-dialect.name",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MySQL / MariaDB dialect, storage engine/charset metadata, DDL import/export, and migration generator.",
   "author": "Official",
   "entry": "index.js",

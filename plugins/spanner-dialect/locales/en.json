@@ -6,10 +6,22 @@
     "onDeleteAction": "On Delete Action",
     "rowDeletionPolicy": "Row Deletion Policy (TTL)"
   },
+  "options": {
+    "noneNoAction": "None (NO ACTION)"
+  },
   "migration": {
     "title": "Google Cloud Spanner Migration Generator",
     "step1": "Create/Alter Table Script",
     "step2": "Indexes Script",
     "step3": "Constraints Script"
+  },
+  "import": {
+    "preprocessing": "Preprocessing Cloud Spanner DDL...",
+    "converting": "Converting to DBML...",
+    "parseError": "SQL parse error",
+    "completed": "Completed"
+  },
+  "export": {
+    "ejsUnavailable": "EJS library is not available (requires: [\"ejs\"])"
   }
 }

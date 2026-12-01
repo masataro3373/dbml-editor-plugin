@@ -26,7 +26,7 @@ export const databricksMetadataDef = {
       labelKey: 'attributes.using',
       type: 'select',
       options: [
-        { label: 'DELTA (デフォルト)', value: 'DELTA' },
+        { labelKey: 'options.deltaDefault', value: 'DELTA' },
         { label: 'PARQUET', value: 'PARQUET' },
         { label: 'ORC', value: 'ORC' },
       ],

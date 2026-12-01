@@ -1,0 +1,11 @@
+{
+  "id": "sensitive-data",
+  "name": "Sensitive Data Plugin",
+  "nameKey": "plugins.sensitive-data.name",
+  "version": "1.0.0",
+  "description": "Column metadata extension for classifying sensitive data (PII, PHI, PCI, Confidential, Secret) and masking policies.",
+  "author": "Official",
+  "entry": "index.js",
+  "capabilities": ["metadata"],
+  "requires": []
+}

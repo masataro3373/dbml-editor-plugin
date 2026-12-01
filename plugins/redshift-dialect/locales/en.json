@@ -7,10 +7,22 @@
     "distkey": "Distribution Key (DISTKEY)",
     "sortkey": "Sort Key (SORTKEY)"
   },
+  "options": {
+    "noneAuto": "None (AUTO)"
+  },
   "migration": {
     "title": "Amazon Redshift Migration Generator",
     "step1": "Drop/Recreate Table Script",
     "step2": "Data Copy Script",
     "step3": "Constraints and Comments Script"
+  },
+  "import": {
+    "preprocessing": "Preprocessing Redshift DDL...",
+    "converting": "Converting to DBML...",
+    "parseError": "SQL parse error",
+    "completed": "Completed"
+  },
+  "export": {
+    "ejsUnavailable": "EJS library is not available (requires: [\"ejs\"])"
   }
 }

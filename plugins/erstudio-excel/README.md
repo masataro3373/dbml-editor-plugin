@@ -6,8 +6,8 @@
 | 項目 | 内容 |
 | :--- | :--- |
 | **プラグイン ID** | `erstudio-excel` |
-| **パッケージ名** | `erstudio-excel.zip` |
-| **バージョン** | `1.0.0` |
+| **パッケージ名** | `erstudio-excel-1.0.1.zip` |
+| **バージョン** | `1.0.1` |
 | **提供機能 (`capabilities`)** | `importer`, `metadata` |
 | **必須ライブラリ (`requires`)** | `["xlsx"]` |
 
@@ -78,6 +78,16 @@ erstudio-excel/
 
 ## 4. 動作要件・インストール方法
 1. **必須ライブラリ**: 本体側（`context.libs`）に `xlsx` (SheetJS) が登録されている必要があります。
-2. **インストール**: パッケージ化した `erstudio-excel.zip` をサーバーの `dbml-editor-v2/plugins/` ディレクトリに配置します。
-3. **アンインストール**: `dbml-editor-v2/plugins/erstudio-excel.zip` を削除します。削除後、本体 UI から「論理名」列・入力欄および「設計書 (Excel)」インポートタブが非表示となり、スキーマを保存すると `logicalName` および ER/Studio 設計メタデータ属性は自動的に DBML からクリーン消去されます。
+2. **インストール**: パッケージ化した `erstudio-excel-1.0.1.zip` をサーバーの `dbml-editor-v2/plugins/` ディレクトリに配置します。
+3. **アンインストール**: `dbml-editor-v2/plugins/erstudio-excel-1.0.1.zip` を削除します。削除後、本体 UI から「論理名」列・入力欄および「設計書 (Excel)」インポートタブが非表示となり、スキーマを保存すると `logicalName` および ER/Studio 設計メタデータ属性は自動的に DBML からクリーン消去されます。
+
+---
+
+## 更新履歴 (Change Log)
+
+### v1.0.1 (2026-12-01)
+- 多言語化漏れの修正（インポートオプション・属性選択肢・進捗/エラーメッセージの英語表示対応）
+
+### v1.0.0
+- 初回リリース
 

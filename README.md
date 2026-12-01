@@ -9,7 +9,7 @@
 
 ## 0. クイック導入ガイド（ビルド済み ZIP を使う場合）
 
-1. 本リポジトリの [`dist/`](./dist) フォルダから、導入したいプラグインの `.zip` ファイル（例: `logicalname-1.0.0.zip`, `oracle-dialect-1.0.0.zip` 等）をダウンロードします（すべて導入しても、必要なものだけ選んで導入しても構いません）。
+1. 本リポジトリの [`dist/`](./dist) フォルダから、導入したいプラグインの `.zip` ファイル（例: `logicalname-1.0.0.zip`, `oracle-dialect-1.0.1.zip` 等）をダウンロードします（すべて導入しても、必要なものだけ選んで導入しても構いません）。
 2. DBML Editor 本体（`dbml-editor-v2`）の `plugins/` フォルダに `.zip` ファイルをそのまま配置します（解凍不要）。
 3. ブラウザをリロード（またはサーバーを再起動）し、ヘッダーの **「❓ ヘルプ」→「ℹ️ バージョン情報 (About)」** でプラグインが `✓ 有効` になっていることを確認します。
 
@@ -23,24 +23,28 @@
 dbml-editor-plugin/
 ├── dist/                          # ビルドされたプラグイン ZIP パッケージ (.zip) の出力先
 │   ├── logicalname-1.0.0.zip
-│   ├── erstudio-excel-1.0.0.zip
-│   ├── postgres-dialect-1.0.0.zip
-│   ├── mysql-dialect-1.0.0.zip
-│   ├── mssql-dialect-1.0.0.zip
-│   ├── oracle-dialect-1.0.0.zip
-│   ├── spanner-dialect-1.0.0.zip
-│   ├── snowflake-dialect-1.0.0-beta.zip
-│   ├── bigquery-dialect-1.0.0-beta.zip
-│   ├── redshift-dialect-1.0.0-beta.zip
-│   └── databricks-dialect-1.0.0-beta.zip
-├── plugins/                       # 各プラグインのソースコード（全11種）
+│   ├── erstudio-excel-1.0.1.zip
+│   ├── postgres-dialect-1.0.1.zip
+│   ├── mysql-dialect-1.0.1.zip
+│   ├── mssql-dialect-1.0.1.zip
+│   ├── oracle-dialect-1.0.1.zip
+│   ├── spanner-dialect-1.0.1.zip
+│   ├── sqlite-dialect-1.0.1.zip
+│   ├── sensitive-data-1.0.0.zip
+│   ├── snowflake-dialect-1.0.1-beta.zip
+│   ├── bigquery-dialect-1.0.1-beta.zip
+│   ├── redshift-dialect-1.0.1-beta.zip
+│   └── databricks-dialect-1.0.1-beta.zip
+├── plugins/                       # 各プラグインのソースコード（全13種）
 │   ├── erstudio-excel/            # [検証済] ER/Studio Excel 設計書プラグイン (論理名・属性・インポーター)
 │   ├── logicalname/               # [検証済] 論理名サポート専用プラグイン (ゼロ依存・軽量)
+│   ├── sensitive-data/            # [検証済] 機密データ管理プラグイン (PII/PHI/PCI 複数選択・保護方針)
 │   ├── postgres-dialect/          # [検証済] PostgreSQL 方言・物理属性・DDL入出力・マイグレーション
 │   ├── mysql-dialect/             # [検証済] MySQL 方言・物理属性・DDL入出力・マイグレーション
 │   ├── mssql-dialect/             # [検証済] SQL Server 方言・物理属性・DDL入出力・マイグレーション
 │   ├── oracle-dialect/            # [検証済] Oracle 方言・物理属性・DDL入出力・マイグレーション
 │   ├── spanner-dialect/           # [検証済] Cloud Spanner 方言・物理属性・DDL入出力・マイグレーション
+│   ├── sqlite-dialect/            # [検証済] SQLite 方言・STRICT/WITHOUT ROWID・インラインFK・マイグレーション
 │   ├── snowflake-dialect/         # [Beta] Snowflake 方言・物理属性・DDL入出力・マイグレーション
 │   ├── bigquery-dialect/          # [Beta] BigQuery 方言・物理属性・DDL入出力・マイグレーション
 │   ├── redshift-dialect/          # [Beta] Redshift 方言・物理属性・DDL入出力・マイグレーション
@@ -127,7 +131,46 @@ node scripts/deploy.mjs logicalname
 
 ---
 
-## 5. コントリビューション・開発参加について (Contributing & Contact)
+## 5. Sensitive Data Plugin（機密データ区分）のカスタマイズ方法
+
+`sensitive-data` プラグインでは、プロジェクトや自社のセキュリティ基準に合わせて **機密データ区分（`sensitive_types`）や保護・マスキング方針（`masking_policy`）の選択肢を自由に増やす** ことができます（本体側のコード修正は不要です）。
+
+1. [`plugins/sensitive-data/index.js`](./plugins/sensitive-data/index.js) を開き、`sensitive_types.options`（または `masking_policy.options`）配列に項目を追加します。
+
+   ```js
+   // 例: 独自の区分値を追加する場合
+   { value: 'MY_NUMBER', label: 'マイナンバー (My Number)' },
+
+   // 例: 日英多言語対応させる場合（labelKey を指定）
+   { value: 'GDPR', labelKey: 'options.gdpr' },
+   ```
+
+2. `labelKey` を指定した場合は、[`plugins/sensitive-data/locales/ja.json`](./plugins/sensitive-data/locales/ja.json) と [`en.json`](./plugins/sensitive-data/locales/en.json) に同じキーを追記します。
+3. プラグインを再ビルドして本体へ反映します。
+
+   ```powershell
+   node scripts/build.mjs sensitive-data
+   node scripts/deploy.mjs sensitive-data
+   ```
+
+4. ブラウザをスーパーリロード（`Ctrl + Shift + R`）すると、テーブルエディタのチェックボックスおよび HTML データ仕様書へ自動的に反映されます。
+
+---
+
+## 📝 更新履歴 (Change Log)
+
+### 2026-12-01
+- **多言語化漏れの修正 (`v1.0.1` / `v1.0.1-beta`)**:
+  - **対象 (`v1.0.1`)**: `oracle-dialect`, `postgres-dialect`, `mysql-dialect`, `mssql-dialect`, `sqlite-dialect`, `spanner-dialect`, `erstudio-excel`
+  - **対象 (`v1.0.1-beta`)**: `snowflake-dialect`, `bigquery-dialect`, `redshift-dialect`, `databricks-dialect`
+  - `importOptions`、物理属性の選択肢ラベル、進捗・エラーメッセージにおける多言語化漏れの修正を実施。
+- **新規プラグインの追加**:
+  - `sqlite-dialect` (`v1.0.0` ➔ `v1.0.1`): SQLite 方言（`STRICT` / `WITHOUT ROWID`、インライン FK、テーブル再作成マイグレーション対応）を追加。
+  - `sensitive-data` (`v1.0.0`): 機密データ区分（`PII` / `PHI` / `PCI` 等）の複数選択・保護方針管理プラグインを追加。
+
+---
+
+## 6. コントリビューション・開発参加について (Contributing & Contact)
 
 ### 🇯🇵 日本語 (Primary Language)
 本プロジェクトは日本語をメイン言語として開発・運営しています。将来的にこのツールを一緒に育ててくださる開発仲間が集まってくれたら嬉しく思います！

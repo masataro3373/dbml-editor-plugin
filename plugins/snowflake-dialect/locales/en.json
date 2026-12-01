@@ -11,5 +11,14 @@
     "step1": "Drop/Recreate Table Script",
     "step2": "Data Copy Script",
     "step3": "Constraints Script"
+  },
+  "import": {
+    "preprocessing": "Preprocessing Snowflake DDL...",
+    "converting": "Converting to DBML...",
+    "parseError": "SQL parse error",
+    "completed": "Completed"
+  },
+  "export": {
+    "ejsUnavailable": "EJS library is not available (requires: [\"ejs\"])"
   }
 }

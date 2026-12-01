@@ -19,14 +19,14 @@ export function createSnowflakeImporter(config = {}, context) {
 
     async preprocess(rawSql, options = {}) {
       if (typeof options?.onProgress === 'function') {
-        await options.onProgress({ step: 1, percent: 25, message: 'Snowflake DDL を前処理中...' });
+        await options.onProgress({ step: 1, percent: 25, message: context?.t?.('import.preprocessing') || 'Snowflake DDL を前処理中...' });
       }
       return { cleanedSql: preprocessSnowflakeDdl(rawSql), warnings: [] };
     }
 
     async process(cleanedSql, options = {}) {
       if (typeof options?.onProgress === 'function') {
-        await options.onProgress({ step: 2, percent: 50, message: 'DBML 変換中...' });
+        await options.onProgress({ step: 2, percent: 50, message: context?.t?.('import.converting') || 'DBML 変換中...' });
       }
       const res = await fetch('/api/parse/import', {
         method: 'POST',
@@ -35,7 +35,7 @@ export function createSnowflakeImporter(config = {}, context) {
       });
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.error || `SQLパースエラー (HTTP ${res.status})`);
+        throw new Error(errData.error || `${context?.t?.('import.parseError') || 'SQLパースエラー'} (HTTP ${res.status})`);
       }
       const data = await res.json();
       return data.dbml || '';
@@ -49,7 +49,7 @@ export function createSnowflakeImporter(config = {}, context) {
         dbml = `Project "${schemaName}" {\n  database_type: '${databaseType}'\n}\n\n${dbml}`;
       }
       if (typeof options?.onProgress === 'function') {
-        await options.onProgress({ step: 3, percent: 75, message: '完了' });
+        await options.onProgress({ step: 3, percent: 75, message: context?.t?.('import.completed') || '完了' });
       }
       return dbml;
     }

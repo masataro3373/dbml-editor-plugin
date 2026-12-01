@@ -17,7 +17,7 @@ export const redshiftMetadataDef = {
       labelKey: 'attributes.diststyle',
       type: 'select',
       options: [
-        { label: '指定なし (AUTO)', value: '' },
+        { labelKey: 'options.noneAuto', value: '' },
         { label: 'AUTO', value: 'AUTO' },
         { label: 'EVEN', value: 'EVEN' },
         { label: 'KEY', value: 'KEY' },

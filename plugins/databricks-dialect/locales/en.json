@@ -8,10 +8,22 @@
     "partitionedBy": "Partition Columns (PARTITIONED BY)",
     "location": "External Location (LOCATION)"
   },
+  "options": {
+    "deltaDefault": "DELTA (Default)"
+  },
   "migration": {
     "title": "Databricks SQL / Delta Lake Migration Generator",
     "step1": "Drop/Recreate Table Script",
     "step2": "Data Copy Script",
     "step3": "Constraints Script"
+  },
+  "import": {
+    "preprocessing": "Preprocessing Databricks DDL...",
+    "converting": "Converting to DBML...",
+    "parseError": "SQL parse error",
+    "completed": "Completed"
+  },
+  "export": {
+    "ejsUnavailable": "EJS library is not available (requires: [\"ejs\"])"
   }
 }

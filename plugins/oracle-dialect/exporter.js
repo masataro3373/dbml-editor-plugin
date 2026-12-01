@@ -4,6 +4,7 @@
 import { ddlExportTemplate } from './ddl-template.js';
 
 export function createOracleExporter(config = {}, ejs, context) {
+  const tr = (subKey, params, fallback) => (typeof context?.t === 'function' ? context.t(subKey, params) : null) || fallback;
   const BaseExporter = context?.api?.BaseExporter || class {
     constructor(cfg) { this.config = cfg; }
     async export(model, options) {
@@ -87,7 +88,7 @@ export function createOracleExporter(config = {}, ejs, context) {
 
     async process(data, options = {}) {
       if (!ejs || typeof ejs.render !== 'function') {
-        throw new Error('EJS ライブラリが利用できません (requires: ["ejs"])');
+        throw new Error(tr('export.errNoEjs', null, 'EJS library is not available (requires: ["ejs"])'));
       }
 
       const ejsOptions = {
