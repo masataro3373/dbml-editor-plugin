@@ -10,5 +10,14 @@
     "step1": "Drop/Recreate Table Script",
     "step2": "Data Copy Script",
     "step3": "Indexes, Constraints, and Extended Properties Script"
+  },
+  "import": {
+    "preprocessing": "Preprocessing SQL Server DDL...",
+    "convertingDbml": "Converting to DBML...",
+    "done": "Done",
+    "errSqlParse": "SQL parse error (HTTP {status})"
+  },
+  "export": {
+    "errNoEjs": "EJS library is not available (requires: [\"ejs\"])"
   }
 }

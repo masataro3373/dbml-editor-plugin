@@ -6,10 +6,22 @@
     "onDeleteAction": "親削除時動作 (ON DELETE)",
     "rowDeletionPolicy": "TTL行削除ポリシー (ROW DELETION POLICY)"
   },
+  "options": {
+    "noneNoAction": "指定なし (NO ACTION)"
+  },
   "migration": {
     "title": "Google Cloud Spanner マイグレーション生成",
     "step1": "テーブル作成・変更スクリプト",
     "step2": "インデックス付与スクリプト",
     "step3": "外部キー制約付与スクリプト"
+  },
+  "import": {
+    "preprocessing": "Cloud Spanner DDL を前処理中...",
+    "converting": "DBML 変換中...",
+    "parseError": "SQLパースエラー",
+    "completed": "完了"
+  },
+  "export": {
+    "ejsUnavailable": "EJS ライブラリが利用できません (requires: [\"ejs\"])"
   }
 }

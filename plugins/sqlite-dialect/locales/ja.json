@@ -1,0 +1,30 @@
+{
+  "name": "SQLite 方言プラグイン",
+  "description": "SQLite の方言定義、STRICT/WITHOUT ROWID メタデータ、インラインFK対応DDLインポート/エクスポート、テーブル再作成マイグレーションSQL生成機能を提供します。",
+  "attributes": {
+    "strict": "STRICT テーブル",
+    "withoutRowid": "WITHOUT ROWID"
+  },
+  "migration": {
+    "title": "SQLite マイグレーション生成",
+    "step1": "退避・テーブル再作成スクリプト",
+    "step2": "データ移行スクリプト",
+    "step3": "インデックス再作成・退避削除・確定スクリプト"
+  },
+  "importOptions": {
+    "commentTarget": "-- コメントの反映先",
+    "commentTargetLogicalName": "論理名 (logicalName) 【推奨】",
+    "commentTargetBoth": "論理名とDBML標準Noteの両方",
+    "commentTargetNote": "DBML標準 Note",
+    "commentTargetNone": "取り込まない (無視)"
+  },
+  "import": {
+    "preprocessing": "SQLite DDL を前処理中...",
+    "convertingDbml": "DBML 変換中...",
+    "done": "完了",
+    "errSqlParse": "SQLパースエラー (HTTP {status})"
+  },
+  "export": {
+    "errNoEjs": "EJS ライブラリが利用できません (requires: [\"ejs\"])"
+  }
+}

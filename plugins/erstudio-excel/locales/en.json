@@ -23,5 +23,11 @@
     "ruleName": "Validation Rule Name",
     "checkRule": "Check Constraint / Rule",
     "remarks": "Remarks"
+  },
+  "import": {
+    "xlsxUnavailable": "SheetJS (xlsx) library is not available (requires: [\"xlsx\"])",
+    "noSheets": "No sheets found in the Excel workbook.",
+    "noTablesDetected": "No table definitions detected in sheet.",
+    "placeholderColNote": "Undefined column in Excel design sheet"
   }
 }

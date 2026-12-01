@@ -6,8 +6,8 @@
 | 項目 | 内容 |
 | :--- | :--- |
 | **プラグイン ID** | `mssql-dialect` |
-| **パッケージ名** | `mssql-dialect-1.0.0.zip` |
-| **バージョン** | `1.0.0` |
+| **パッケージ名** | `mssql-dialect-1.0.1.zip` |
+| **バージョン** | `1.0.1` |
 | **提供機能 (`capabilities`)** | `dialect`, `metadata`, `importer`, `exporter`, `migration` |
 | **必須ライブラリ (`requires`)** | `["ejs"]` |
 | **実機検証環境** | `mcr.microsoft.com/mssql/server:2022-latest`（SQL Server 2022 Express / 2026-11-15 エクスポート DDL・マイグレーション 6 分割 SQL 実機実行 PASS） |
@@ -69,4 +69,14 @@ mssql-dialect/
 ## 4. 動作要件・インストール方法
 1. **必須ライブラリ**: 本体側（`context.libs`）に `ejs` が登録されている必要があります。
 2. **ビルド・インストール**: `npm --prefix dbml-editor-plugin run build:mssql` で生成した ZIP を `dbml-editor-v2/plugins/` に配置します（または `npm --prefix dbml-editor-plugin run deploy` を実行）。
-3. **アンインストール**: `dbml-editor-v2/plugins/mssql-dialect-1.0.0.zip` を削除します。
+3. **アンインストール**: `dbml-editor-v2/plugins/mssql-dialect-1.0.1.zip` を削除します。
+
+---
+
+## 更新履歴 (Change Log)
+
+### v1.0.1 (2026-12-01)
+- 多言語化漏れの修正（インポートオプション・属性選択肢・進捗/エラーメッセージの英語表示対応）
+
+### v1.0.0
+- 初回リリース

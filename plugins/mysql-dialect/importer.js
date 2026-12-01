@@ -150,6 +150,7 @@ function attachMysqlCommentsToDbml(dbml, schemaName, databaseType, options = {})
 }
 
 export function createMysqlImporter(config = {}, context) {
+  const tr = (subKey, params, fallback) => (typeof context?.t === 'function' ? context.t(subKey, params) : null) || fallback;
   const BaseImporter = context?.api?.BaseImporter || class {
     constructor(cfg) { this.config = cfg; }
   };
@@ -163,13 +164,13 @@ export function createMysqlImporter(config = {}, context) {
       return [
         {
           key: 'commentTarget',
-          label: 'COMMENT の反映先',
+          label: tr('importOptions.commentTarget', null, 'COMMENT Target'),
           type: 'select',
           options: [
-            { label: '論理名 (logicalName) 【推奨】', value: 'logicalName' },
-            { label: '論理名とDBML標準Noteの両方', value: 'both' },
-            { label: 'DBML標準 Note', value: 'note' },
-            { label: '取り込まない (無視)', value: 'none' },
+            { label: tr('importOptions.commentTargetLogicalName', null, 'Logical Name (logicalName) [Recommended]'), value: 'logicalName' },
+            { label: tr('importOptions.commentTargetBoth', null, 'Both Logical Name and DBML Note'), value: 'both' },
+            { label: tr('importOptions.commentTargetNote', null, 'DBML Standard Note'), value: 'note' },
+            { label: tr('importOptions.commentTargetNone', null, 'Do Not Import (Ignore)'), value: 'none' },
           ],
           default: 'logicalName',
         },
@@ -178,7 +179,7 @@ export function createMysqlImporter(config = {}, context) {
 
     async preprocess(rawSql, options = {}) {
       if (typeof options?.onProgress === 'function') {
-        await options.onProgress({ step: 1, percent: 25, message: 'MySQL DDL を前処理中...' });
+        await options.onProgress({ step: 1, percent: 25, message: tr('import.preprocessing', null, 'Preprocessing MySQL DDL...') });
       }
       return {
         cleanedSql: preprocessMysqlDdl(rawSql),
@@ -188,7 +189,7 @@ export function createMysqlImporter(config = {}, context) {
 
     async process(cleanedSql, options = {}) {
       if (typeof options?.onProgress === 'function') {
-        await options.onProgress({ step: 2, percent: 50, message: 'DBML 変換中...' });
+        await options.onProgress({ step: 2, percent: 50, message: tr('import.convertingDbml', null, 'Converting to DBML...') });
       }
       const res = await fetch('/api/parse/import', {
         method: 'POST',
@@ -200,7 +201,7 @@ export function createMysqlImporter(config = {}, context) {
       });
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.error || `SQLパースエラー (HTTP ${res.status})`);
+        throw new Error(errData.error || tr('import.errSqlParse', { status: res.status }, `SQL parse error (HTTP ${res.status})`));
       }
       const data = await res.json();
       return data.dbml || '';
@@ -211,7 +212,7 @@ export function createMysqlImporter(config = {}, context) {
       const databaseType = this.config.dbmlDatabaseType || 'MySQL';
       const result = attachMysqlCommentsToDbml(baseDbml, schemaName, databaseType, options);
       if (typeof options?.onProgress === 'function') {
-        await options.onProgress({ step: 3, percent: 75, message: '完了' });
+        await options.onProgress({ step: 3, percent: 75, message: tr('import.done', null, 'Done') });
       }
       // 日本語コメント: BaseImporter インターフェース準拠（DBML文字列を直接返却）
       return result;

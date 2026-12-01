@@ -11,5 +11,14 @@
     "step1": "テーブル退避・再作成スクリプト",
     "step2": "データ移行スクリプト",
     "step3": "外部キー制約付与スクリプト"
+  },
+  "import": {
+    "preprocessing": "BigQuery DDL を前処理中...",
+    "converting": "DBML 変換中...",
+    "parseError": "SQLパースエラー",
+    "completed": "完了"
+  },
+  "export": {
+    "ejsUnavailable": "EJS ライブラリが利用できません (requires: [\"ejs\"])"
   }
 }

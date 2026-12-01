@@ -17,7 +17,7 @@ export const spannerMetadataDef = {
       labelKey: 'attributes.onDeleteAction',
       type: 'select',
       options: [
-        { label: '指定なし (NO ACTION)', value: '' },
+        { labelKey: 'options.noneNoAction', value: '' },
         { label: 'CASCADE', value: 'CASCADE' },
         { label: 'NO ACTION', value: 'NO ACTION' },
       ],

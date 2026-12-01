@@ -1,0 +1,24 @@
+{
+  "name": "機密データ分類 (Sensitive Data)",
+  "description": "カラム単位で機密データ区分（PII, PHI, PCI, 社外秘, 極秘）およびマスキング方針を分類・管理するためのメタデータ拡張です。",
+  "attributes": {
+    "sensitiveTypes": "機密データ区分",
+    "hintSensitiveTypes": "該当する機密データの区分を選択してください（複数選択可）",
+    "maskingPolicy": "保護・マスキング方針",
+    "hintMaskingPolicy": "保存時・参照時のデータ保護方式を選択してください",
+    "securityNote": "セキュリティ備考",
+    "hintSecurityNote": "アクセス制御、保持期限、暗号化鍵などの補足事項を記入してください"
+  },
+  "options": {
+    "pii": "PII（個人識別情報）",
+    "phi": "PHI（医療・健康情報）",
+    "pci": "PCI（決済・カード情報）",
+    "confidential": "Confidential（社外秘）",
+    "secret": "Secret（極秘・認証情報）",
+    "policyNone": "指定なし",
+    "policyEncrypt": "暗号化 (Encrypt)",
+    "policyHash": "ハッシュ化 (Hash)",
+    "policyMasking": "マスキング (Masking)",
+    "policyToken": "トークン化 (Tokenize)"
+  }
+}

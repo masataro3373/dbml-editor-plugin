@@ -6,8 +6,8 @@
 | 項目 | 内容 |
 | :--- | :--- |
 | **プラグイン ID** | `oracle-dialect` |
-| **パッケージ名** | `oracle-dialect.zip` |
-| **バージョン** | `1.0.0` |
+| **パッケージ名** | `oracle-dialect-1.0.1.zip` |
+| **バージョン** | `1.0.1` |
 | **提供機能 (`capabilities`)** | `dialect`, `metadata`, `importer`, `exporter`, `migration` |
 | **必須ライブラリ (`requires`)** | `["ejs"]` |
 | **実機検証環境** | `gvenzl/oracle-free:23-slim-faststart`（Oracle Database 23ai Free / 2026-11-15 エクスポート DDL・マイグレーション 6 分割 SQL 実機実行 PASS） |
@@ -90,6 +90,16 @@ oracle-dialect/
 
 ## 4. 動作要件・インストール方法
 1. **必須ライブラリ**: 本体側（`context.libs`）に `ejs` が登録されている必要があります。
-2. **インストール**: パッケージ化した `oracle-dialect.zip` をサーバーの `dbml-editor-v2/plugins/` ディレクトリに配置します。
-3. **アンインストール**: `dbml-editor-v2/plugins/oracle-dialect.zip` を削除します。削除後、スキーマを保存すると Oracle 固有の物理メタデータ属性は自動的に DBML からクリーン消去されます。
+2. **インストール**: パッケージ化した `oracle-dialect-1.0.1.zip` をサーバーの `dbml-editor-v2/plugins/` ディレクトリに配置します。
+3. **アンインストール**: `dbml-editor-v2/plugins/oracle-dialect-1.0.1.zip` を削除します。削除後、スキーマを保存すると Oracle 固有の物理メタデータ属性は自動的に DBML からクリーン消去されます。
+
+---
+
+## 更新履歴 (Change Log)
+
+### v1.0.1 (2026-12-01)
+- 多言語化漏れの修正（インポートオプション・属性選択肢・進捗/エラーメッセージの英語表示対応）
+
+### v1.0.0
+- 初回リリース
 

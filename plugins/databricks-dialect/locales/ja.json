@@ -8,10 +8,22 @@
     "partitionedBy": "パーティション列 (PARTITIONED BY)",
     "location": "外部ロケーション (LOCATION)"
   },
+  "options": {
+    "deltaDefault": "DELTA (デフォルト)"
+  },
   "migration": {
     "title": "Databricks SQL / Delta Lake マイグレーション生成",
     "step1": "テーブル退避・再作成スクリプト",
     "step2": "データ移行スクリプト",
     "step3": "外部キー制約付与スクリプト"
+  },
+  "import": {
+    "preprocessing": "Databricks DDL を前処理中...",
+    "converting": "DBML 変換中...",
+    "parseError": "SQLパースエラー",
+    "completed": "完了"
+  },
+  "export": {
+    "ejsUnavailable": "EJS ライブラリが利用できません (requires: [\"ejs\"])"
   }
 }

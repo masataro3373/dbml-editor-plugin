@@ -22,6 +22,35 @@
     "step1": "テーブル退避・再作成スクリプト",
     "step2": "データ移行スクリプト",
     "step3": "インデックス・制約付与スクリプト"
+  },
+  "options": {
+    "tableTypeNormal": "通常テーブル (NORMAL)",
+    "tableTypeGlobalTemp": "グローバル一時テーブル (GLOBAL TEMPORARY)",
+    "tableTypePrivateTemp": "プライベート一時テーブル (PRIVATE TEMPORARY)",
+    "onCommitDefault": "指定なし (デフォルト)",
+    "onCommitDelete": "ON COMMIT DELETE ROWS (コミット時行削除)",
+    "onCommitPreserve": "ON COMMIT PRESERVE ROWS (コミット時行保持)"
+  },
+  "importOptions": {
+    "commentTarget": "COMMENT ON の反映先",
+    "commentTargetLogicalName": "論理名 (logicalName) 【推奨】",
+    "commentTargetBoth": "論理名とDBML標準Noteの両方",
+    "commentTargetNote": "DBML標準 Note",
+    "commentTargetDesignNote": "設計ノート (entityNote / columnNote)",
+    "commentTargetDefinition": "定義メタデータ (definition)",
+    "commentTargetNone": "取り込まない (無視)"
+  },
+  "import": {
+    "parsingDdl": "DDL解析中...",
+    "extractingConstraints": "制約を抽出中... ({tableCount}テーブル, {constraintCount}制約)",
+    "convertingDbml": "DBML変換中...",
+    "convertedDbml": "DBML変換完了",
+    "attachingAttributes": "属性結合中... ({tableCount}テーブル)",
+    "attachedAttributes": "属性結合完了",
+    "errSqlParse": "SQLパースエラー (HTTP {status})"
+  },
+  "export": {
+    "errNoEjs": "EJS ライブラリが利用できません (requires: [\"ejs\"])"
   }
 }
 

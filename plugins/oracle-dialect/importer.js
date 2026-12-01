@@ -545,6 +545,7 @@ function attachMetadataToDbml(dbml, { physicalInfo, commentsInfo }, schemaName =
 }
 
 export function createOracleImporter(config = {}, context) {
+  const tr = (subKey, params, fallback) => (typeof context?.t === 'function' ? context.t(subKey, params) : null) || fallback;
   const BaseImporter = context?.api?.BaseImporter || class {
     constructor(cfg) { this.config = cfg; }
     async import(content, options) { return content; }
@@ -559,15 +560,15 @@ export function createOracleImporter(config = {}, context) {
       return [
         {
           key: 'commentTarget',
-          label: 'COMMENT ON の反映先',
+          label: tr('importOptions.commentTarget', null, 'COMMENT ON Target'),
           type: 'select',
           options: [
-            { label: '論理名 (logicalName) 【推奨】', value: 'logicalName' },
-            { label: '論理名とDBML標準Noteの両方', value: 'both' },
-            { label: 'DBML標準 Note', value: 'note' },
-            { label: '設計ノート (entityNote / columnNote)', value: 'designNote' },
-            { label: '定義メタデータ (definition)', value: 'definition' },
-            { label: '取り込まない (無視)', value: 'none' },
+            { label: tr('importOptions.commentTargetLogicalName', null, 'Logical Name (logicalName) [Recommended]'), value: 'logicalName' },
+            { label: tr('importOptions.commentTargetBoth', null, 'Both Logical Name and DBML Note'), value: 'both' },
+            { label: tr('importOptions.commentTargetNote', null, 'DBML Standard Note'), value: 'note' },
+            { label: tr('importOptions.commentTargetDesignNote', null, 'Design Note (entityNote / columnNote)'), value: 'designNote' },
+            { label: tr('importOptions.commentTargetDefinition', null, 'Definition Metadata (definition)'), value: 'definition' },
+            { label: tr('importOptions.commentTargetNone', null, 'Do Not Import (Ignore)'), value: 'none' },
           ],
           default: 'logicalName',
         },
@@ -577,7 +578,7 @@ export function createOracleImporter(config = {}, context) {
     async preprocess(rawSql, options = {}) {
       // 日本語コメント: Step 1 (10%) DDL解析開始の進捗通知
       if (typeof options?.onProgress === 'function') {
-        await options.onProgress({ step: 1, percent: 10, message: 'DDL解析中...' });
+        await options.onProgress({ step: 1, percent: 10, message: tr('import.parsingDdl', null, 'Parsing DDL...') });
       }
 
       const physicalInfo = extractOraclePhysicalAttributes(rawSql);
@@ -591,7 +592,7 @@ export function createOracleImporter(config = {}, context) {
         await options.onProgress({
           step: 1,
           percent: 25,
-          message: `制約を抽出中... (${tableCount}テーブル, ${constraintCount}制約)`,
+          message: tr('import.extractingConstraints', { tableCount, constraintCount }, `Extracting constraints... (${tableCount} tables, ${constraintCount} constraints)`),
         });
       }
 
@@ -606,7 +607,7 @@ export function createOracleImporter(config = {}, context) {
     async process(cleanedSql, options = {}) {
       // 日本語コメント: Step 2 (35%) サーバーAPI呼び出し前のDBML変換進捗通知
       if (typeof options?.onProgress === 'function') {
-        await options.onProgress({ step: 2, percent: 35, message: 'DBML変換中...' });
+        await options.onProgress({ step: 2, percent: 35, message: tr('import.convertingDbml', null, 'Converting to DBML...') });
       }
 
       const res = await fetch('/api/parse/import', {
@@ -620,14 +621,14 @@ export function createOracleImporter(config = {}, context) {
 
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.error || `SQLパースエラー (HTTP ${res.status})`);
+        throw new Error(errData.error || tr('import.errSqlParse', { status: res.status }, `SQL parse error (HTTP ${res.status})`));
       }
 
       const data = await res.json();
 
       // 日本語コメント: Step 2 (50%) DBML変換完了進捗通知
       if (typeof options?.onProgress === 'function') {
-        await options.onProgress({ step: 2, percent: 50, message: 'DBML変換完了' });
+        await options.onProgress({ step: 2, percent: 50, message: tr('import.convertedDbml', null, 'DBML conversion complete') });
       }
 
       return data.dbml || '';
@@ -641,7 +642,7 @@ export function createOracleImporter(config = {}, context) {
         await options.onProgress({
           step: 3,
           percent: 65,
-          message: `属性結合中... (${tableCount}テーブル)`,
+          message: tr('import.attachingAttributes', { tableCount }, `Attaching attributes... (${tableCount} tables)`),
         });
       }
 
@@ -651,7 +652,7 @@ export function createOracleImporter(config = {}, context) {
 
       // 日本語コメント: Step 3 (75%) 属性結合完了進捗通知
       if (typeof options?.onProgress === 'function') {
-        await options.onProgress({ step: 3, percent: 75, message: '属性結合完了' });
+        await options.onProgress({ step: 3, percent: 75, message: tr('import.attachedAttributes', null, 'Attribute attachment complete') });
       }
 
       return result;

@@ -14,5 +14,21 @@
     "step1": "テーブル退避・再作成スクリプト",
     "step2": "データ移行スクリプト",
     "step3": "インデックス・制約・コメント付与スクリプト"
+  },
+  "importOptions": {
+    "commentTarget": "COMMENT ON の反映先",
+    "commentTargetLogicalName": "論理名 (logicalName) 【推奨】",
+    "commentTargetBoth": "論理名とDBML標準Noteの両方",
+    "commentTargetNote": "DBML標準 Note",
+    "commentTargetNone": "取り込まない (無視)"
+  },
+  "import": {
+    "preprocessing": "PostgreSQL DDL を前処理中...",
+    "convertingDbml": "DBML 変換中...",
+    "done": "完了",
+    "errSqlParse": "SQLパースエラー (HTTP {status})"
+  },
+  "export": {
+    "errNoEjs": "EJS ライブラリが利用できません (requires: [\"ejs\"])"
   }
 }

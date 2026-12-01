@@ -23,5 +23,11 @@
     "ruleName": "ルール名",
     "checkRule": "チェックルール / 制約",
     "remarks": "備考"
+  },
+  "import": {
+    "xlsxUnavailable": "SheetJS (xlsx) ライブラリが利用できません (requires: [\"xlsx\"])",
+    "noSheets": "Excelブック内にシートが見つかりません。",
+    "noTablesDetected": "シートからテーブル定義が検出できませんでした。",
+    "placeholderColNote": "Excel設計書カラム未定義"
   }
 }

@@ -1,0 +1,24 @@
+{
+  "name": "Sensitive Data Plugin",
+  "description": "Column metadata extension for classifying sensitive data (PII, PHI, PCI, Confidential, Secret) and masking policies.",
+  "attributes": {
+    "sensitiveTypes": "Sensitive Data Types",
+    "hintSensitiveTypes": "Select applicable sensitive data classifications (multiple allowed)",
+    "maskingPolicy": "Masking Policy",
+    "hintMaskingPolicy": "Select the data protection or masking strategy",
+    "securityNote": "Security Note",
+    "hintSecurityNote": "Enter additional security notes such as access control, retention, or key management"
+  },
+  "options": {
+    "pii": "PII (Personally Identifiable Information)",
+    "phi": "PHI (Protected Health Information)",
+    "pci": "PCI (Payment Card Information)",
+    "confidential": "Confidential",
+    "secret": "Secret",
+    "policyNone": "None",
+    "policyEncrypt": "Encrypt",
+    "policyHash": "Hash",
+    "policyMasking": "Masking",
+    "policyToken": "Tokenize"
+  }
+}

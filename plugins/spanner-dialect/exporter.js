@@ -63,7 +63,7 @@ export function createSpannerExporter(config = {}, ejs, context) {
 
     async process(data, options = {}) {
       if (!ejs || typeof ejs.render !== 'function') {
-        throw new Error('EJS ライブラリが利用できません (requires: ["ejs"])');
+        throw new Error(context?.t?.('export.ejsUnavailable') || 'EJS ライブラリが利用できません (requires: ["ejs"])');
       }
       return ejs.render(ddlExportTemplate, {
         tables: data.tables,

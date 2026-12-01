@@ -1,0 +1,30 @@
+{
+  "name": "SQLite Dialect",
+  "description": "Supports SQLite dialect, STRICT/WITHOUT ROWID metadata, inline FK DDL import/export, and table-recreation migration generator.",
+  "attributes": {
+    "strict": "STRICT Table",
+    "withoutRowid": "WITHOUT ROWID"
+  },
+  "migration": {
+    "title": "SQLite Migration Generator",
+    "step1": "Backup & Recreate Table Script",
+    "step2": "Data Copy Script",
+    "step3": "Indexes, Cleanup & Commit Script"
+  },
+  "importOptions": {
+    "commentTarget": "-- Comment Target",
+    "commentTargetLogicalName": "Logical Name (logicalName) [Recommended]",
+    "commentTargetBoth": "Both Logical Name and DBML Note",
+    "commentTargetNote": "DBML Standard Note",
+    "commentTargetNone": "Do Not Import (Ignore)"
+  },
+  "import": {
+    "preprocessing": "Preprocessing SQLite DDL...",
+    "convertingDbml": "Converting to DBML...",
+    "done": "Done",
+    "errSqlParse": "SQL parse error (HTTP {status})"
+  },
+  "export": {
+    "errNoEjs": "EJS library is not available (requires: [\"ejs\"])"
+  }
+}
