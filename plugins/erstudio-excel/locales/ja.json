@@ -25,7 +25,7 @@
     "remarks": "備考"
   },
   "import": {
-    "xlsxUnavailable": "SheetJS (xlsx) ライブラリが利用できません (requires: [\"xlsx\"])",
+    "xlsxUnavailable": "read-excel-file ライブラリが利用できません (requires: [\"read-excel-file\"])",
     "noSheets": "Excelブック内にシートが見つかりません。",
     "noTablesDetected": "シートからテーブル定義が検出できませんでした。",
     "placeholderColNote": "Excel設計書カラム未定義"

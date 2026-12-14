@@ -6,10 +6,10 @@
 | 項目 | 内容 |
 | :--- | :--- |
 | **プラグイン ID** | `erstudio-excel` |
-| **パッケージ名** | `erstudio-excel-1.0.1.zip` |
-| **バージョン** | `1.0.1` |
+| **パッケージ名** | `erstudio-excel-1.1.0.zip` |
+| **バージョン** | `1.1.0` |
 | **提供機能 (`capabilities`)** | `importer`, `metadata` |
-| **必須ライブラリ (`requires`)** | `["xlsx"]` |
+| **必須ライブラリ (`requires`)** | `["read-excel-file"]` |
 
 ---
 
@@ -51,7 +51,7 @@ DBML 標準仕様には「論理名」が存在しないため、本プラグイ
 
 ### 2.3. Excel 設計書 (25列フォーマット) インポーター & スマートマージ (`importer`)
 「📥 インポート」モーダルに **「📊 設計書 (Excel)」** タブを動的に追加します。
-- **対応ファイル形式**: `.xlsx`, `.xls`, `.xlsm`（SheetJS / `xlsx` ライブラリを使用してブラウザ内で解析）
+- **対応ファイル形式**: `.xlsx`, `.xlsm`（`read-excel-file` ライブラリを使用してブラウザ内で解析）
 - **シート選択 & プレビュー**: ブック内の複数シートからインポート対象シートを選択し、検出されたテーブル数・カラム数をプレビュー表示します。
 - **25列マッピング解析**:
   - エンティティ論理名・物理名・定義・ノート・備考
@@ -68,7 +68,7 @@ erstudio-excel/
 ├── plugin.json               # プラグインマニフェスト
 ├── index.js                  # エントリポイント
 ├── config.js                 # 論理名有効化フラグ & 11項目の設計メタデータ定義
-├── excel-importer.js         # 25列 Excel 解析 & スマートマージインポーター (xlsx 使用)
+├── excel-importer.js         # 25列 Excel 解析 & スマートマージインポーター (read-excel-file 使用)
 └── locales/
     ├── en.json               # 英語翻訳リソース (必須)
     └── ja.json               # 日本語翻訳リソース
@@ -77,13 +77,16 @@ erstudio-excel/
 ---
 
 ## 4. 動作要件・インストール方法
-1. **必須ライブラリ**: 本体側（`context.libs`）に `xlsx` (SheetJS) が登録されている必要があります。
-2. **インストール**: パッケージ化した `erstudio-excel-1.0.1.zip` をサーバーの `dbml-editor-v2/plugins/` ディレクトリに配置します。
-3. **アンインストール**: `dbml-editor-v2/plugins/erstudio-excel-1.0.1.zip` を削除します。削除後、本体 UI から「論理名」列・入力欄および「設計書 (Excel)」インポートタブが非表示となり、スキーマを保存すると `logicalName` および ER/Studio 設計メタデータ属性は自動的に DBML からクリーン消去されます。
+1. **必須ライブラリ**: 本体側（`context.libs`）に `read-excel-file` が登録されている必要があります。
+2. **インストール**: パッケージ化した `erstudio-excel-1.1.0.zip` をサーバーの `dbml-editor-v2/plugins/` ディレクトリに配置します。
+3. **アンインストール**: `dbml-editor-v2/plugins/erstudio-excel-1.1.0.zip` を削除します。削除後、本体 UI から「論理名」列・入力欄および「設計書 (Excel)」インポートタブが非表示となり、スキーマを保存すると `logicalName` および ER/Studio 設計メタデータ属性は自動的に DBML からクリーン消去されます。
 
 ---
 
 ## 更新履歴 (Change Log)
+
+### v1.1.0 (2026-12-14)
+- Excel 解析ライブラリを `xlsx` (SheetJS) から `read-excel-file` へ移行し、対応形式を `.xlsx` / `.xlsm` に整理
 
 ### v1.0.1 (2026-12-01)
 - 多言語化漏れの修正（インポートオプション・属性選択肢・進捗/エラーメッセージの英語表示対応）
