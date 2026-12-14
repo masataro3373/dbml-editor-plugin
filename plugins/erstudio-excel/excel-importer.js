@@ -1,5 +1,5 @@
 // 日本語コメント: ER/Studio 25列 Excel 設計書インポーター実装 (plugins/erstudio-excel/excel-importer.js)
-// context.libs.xlsx を用いて Excel ブックをブラウザ内で解析し、
+// context.libs['read-excel-file'] を用いて Excel ブックをブラウザ内で解析し、
 // テーブル一覧シート・エンティティ属性シート、論理名、表領域、FKリレーション、設計メタデータを高精度に DBML テキストへ変換します。
 
 function escapeInlineString(str) {
@@ -440,6 +440,14 @@ export function convertTablesToDbml(tables = [], schemaName = 'imported_excel', 
   return chunks.join('\n');
 }
 
+// 日本語コメント: read-excel-file が返す null/undefined セルを空文字 '' に正規化するヘルパー（旧 sheet_to_json defval: '' 互換）
+function normalizeSheetRows(data = []) {
+  if (!Array.isArray(data)) return [];
+  return data.map((row) =>
+    Array.isArray(row) ? row.map((cell) => (cell === null || cell === undefined ? '' : cell)) : []
+  );
+}
+
 /**
  * ER/Studio Excel インポーターファクトリ
  */
@@ -450,22 +458,22 @@ export function createErStudioExcelImporter(context) {
     displayNameKey: 'importerTitle',
 
     async execute(fileData, options = {}) {
-      const XLSX = context?.libs?.xlsx;
-      if (!XLSX || typeof XLSX.read !== 'function') {
-        throw new Error(context?.t?.('import.xlsxUnavailable') || 'SheetJS (xlsx) ライブラリが利用できません (requires: ["xlsx"])');
+      // 日本語コメント: context.libs から read-excel-file 非同期関数を取得
+      const readExcelFile = context?.libs?.['read-excel-file'];
+      if (typeof readExcelFile !== 'function') {
+        throw new Error(
+          context?.t?.('import.xlsxUnavailable') ||
+            'read-excel-file ライブラリが利用できません (requires: ["read-excel-file"])'
+        );
       }
 
-      let workbook;
-      if (typeof fileData === 'string') {
-        workbook = XLSX.read(fileData, { type: 'binary' });
-      } else {
-        workbook = XLSX.read(fileData, { type: 'array' });
-      }
-
-      const sheetNames = workbook.SheetNames || [];
-      if (sheetNames.length === 0) {
+      // 日本語コメント: read-excel-file/browser で全シートを [{ sheet, data }, ...] 形式で取得
+      const sheets = await readExcelFile(fileData);
+      if (!Array.isArray(sheets) || sheets.length === 0) {
         throw new Error(context?.t?.('import.noSheets') || 'Excelブック内にシートが見つかりません。');
       }
+
+      const sheetNames = sheets.map((s) => s.sheet);
 
       // 1. 「テーブル一覧」シートの探索と解析
       const tableListSheetName = sheetNames.find(
@@ -475,8 +483,9 @@ export function createErStudioExcelImporter(context) {
       );
 
       let tableListMap = new Map();
-      if (tableListSheetName && workbook.Sheets[tableListSheetName]) {
-        const listRows = XLSX.utils.sheet_to_json(workbook.Sheets[tableListSheetName], { header: 1, defval: '' });
+      const tableListSheet = tableListSheetName ? sheets.find((s) => s.sheet === tableListSheetName) : null;
+      if (tableListSheet) {
+        const listRows = normalizeSheetRows(tableListSheet.data);
         tableListMap = parseTableListSheetRows(listRows);
       }
 
@@ -488,8 +497,8 @@ export function createErStudioExcelImporter(context) {
         attrSheetName = sheetNames.find((s) => s !== tableListSheetName) || sheetNames[0];
       }
 
-      const worksheet = workbook.Sheets[attrSheetName];
-      const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+      const attrSheet = sheets.find((s) => s.sheet === attrSheetName);
+      const rows = normalizeSheetRows(attrSheet?.data);
 
       const tables = parseErStudioSheetRows(rows);
       if (tables.length === 0 && tableListMap.size === 0) {
